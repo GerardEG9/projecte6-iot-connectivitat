@@ -1,0 +1,4 @@
+parametre,valor,unitat,descripcio
+R,800,m,Abast efectiu d'una passarel·la
+T,300,missatges/hora,Capacitat d'una passarel·la
+K,3,passarel·les,Nombre màxim de passarel·les
