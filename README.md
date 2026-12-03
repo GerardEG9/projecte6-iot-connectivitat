@@ -42,6 +42,12 @@ El model s'ha programat a `resoldre_model.py` mitjançant `NumPy` i `SciPy` (`sc
 - **Variant cobertura total (100 % connectats):** Calen com a mínim **4 passarel·les** (*Magatzem principal*, *Hivernacle sud-est*, *Caseta de reg nord* i *Entrada nord-est*).
 - **Sensibilitat (K, T i R):** Per a K = 1 i K = 2 el límit és la capacitat de trànsit (100 % d'ocupació), mentre que a partir de K = 3 passa a ser geogràfic; ampliar T per sobre de 350 msg/h encalla al sostre geomètric de 112 dispositius (Z = 131), en canvi ampliar el radi a R = 1000 m arriba a 119/120 dispositius (Z = 139).
 
+## Anàlisi teòrica
+
+- **Viabilitat i complexitat:** El model principal sempre és factible (la solució nul·la Z = 0 compleix totes les restriccions <=), mentre que la variant de cobertura total pot ser inviable si algun sensor queda fora d'abast o se supera la capacitat local. Tot i haver-hi només 56 combinacions per triar 3 ubicacions de 8, l'assignació conjunta dels 120 dispositius amb restricció de capacitat genera un espai combinatori massa gran per a la força bruta i requereix *Branch-and-Bound*.
+- **Cotes i optimalitat:** La relaxació lineal contínua dona una cota superior de **130,11** (enfront d'un màxim ideal de 140). Com que Z ha de ser entera, cap solució vàlida pot superar els 130 punts, demostrant que l'òptim trobat (**Z = 129**) és pràcticament inmillorable.
+- **Limitacions i línies futures:** El model actual assumeix abast binari (tot o res a 800 m sense atenuació per hivernacles), trànsit constant, costos homogenis per ubicació i absència de redundància per a les estacions meteorològiques crítiques.
+
 ## Estat
 
 - [x] Model matemàtic
@@ -51,5 +57,5 @@ El model s'ha programat a `resoldre_model.py` mitjançant `NumPy` i `SciPy` (`sc
   - [x] Obtenció de la solució òptima exacta i diagnòstic de cobertura
   - [x] Anàlisi de sensibilitat complet (K, T i R)
 - [x] Redacció d'implementació i anàlisi de resultats
-- [ ] Anàlisi teòrica i revisió de literatura
+- [x] Anàlisi teòrica i revisió de literatura
 - [ ] Informe final i presentacions
