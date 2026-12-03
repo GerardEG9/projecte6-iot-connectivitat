@@ -18,6 +18,7 @@ Decidim on es posen les passarel·les i quin dispositiu es connecta a quina, per
 | [`dades/ubicacions.csv`](dades/ubicacions.csv) | Les 8 ubicacions candidates per a passarel·les |
 | [`dades/parametres.csv`](dades/parametres.csv) | Abast (800 m), capacitat (300 missatges/hora) i nombre màxim de passarel·les (3) |
 | [`dades/genera_dades.py`](dades/genera_dades.py) | Script que genera els tres fitxers anteriors |
+| [`resol_model.py`](resol_model.py) | Script en Python (`SciPy` / HiGHS) que valida l'exemple reduït, resol el model principal, calcula la cota lineal i analitza la sensibilitat ($K=1\dots4$) |
 
 ## Dades
 
@@ -29,8 +30,19 @@ python dades/genera_dades.py
 
 Amb aquestes dades, el trànsit total és de 840 missatges/hora i la capacitat de 3 passarel·les és de 900. Tots els dispositius tenen almenys una ubicació a menys de 800 m.
 
+## Resultats principals
+
+- **Model principal (K = 3):** Valor òptim **Z = 129 / 140 punts** (cota superior contínua: 130,11), amb **110 / 120 dispositius connectats** (91/100 sensors de sòl i 19/20 estacions meteorològiques).
+- **Ubicacions seleccionades:** *Caseta de reg sud* (31 disp., 246/300 msg/h), *Hivernacle est* (38 disp., 264/300 msg/h) i *Caseta de reg nord* (41 disp., 264/300 msg/h).
+- **Variant cobertura total (100 % connectats):** Calen com a mínim **4 passarel·les** (*Magatzem principal*, *Hivernacle sud-est*, *Caseta de reg nord* i *Entrada nord-est*).
+
 ## Estat
 
 - [x] Model matemàtic
 - [x] Dades
-- [ ] Codi que resol el model
+- [x] Codi que resol el model
+- [x] Validació de l'exemple reduït (Z = 5)
+- [x] Obtenció de la solució òptima exacta
+- [ ] Visualització i anàlisi de resultats
+- [ ] Anàlisi teòric
+- [ ] Informe final
